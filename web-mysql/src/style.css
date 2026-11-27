@@ -4,13 +4,44 @@
   padding: 0;
 }
 
-body {
+.hidden {
+  display: none !important;
+}
+
+/* Top-right far corner switch button */
+#mode-toggle {
+  position: fixed;
+  top: 6px;
+  right: 10px;
+  z-index: 1000;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+body.mode-mysql {
   background: #000;
   color: #e5e5e5;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
-  padding: 16px;
+}
+
+body.mode-mysql #mode-toggle {
+  background: #1a1a1a;
+  color: #e5e5e5;
+  border: 1px solid #555;
+}
+
+body.mode-mysql #mode-toggle:hover {
+  background: #333;
+}
+
+/* MySQL Monitor */
+#mysql-view {
+  padding: 36px 16px 16px;
   min-height: 100vh;
 }
 
@@ -37,4 +68,192 @@ body {
   color: #fff;
   font: inherit;
   caret-color: #fff;
+}
+
+/* IDLE Mode */
+body.mode-idle {
+  background: #f0f0f0;
+  color: #000;
+  font-family: "Courier New", Consolas, monospace;
+  overflow: hidden;
+}
+
+body.mode-idle #mode-toggle {
+  background: #e1e1e1;
+  color: #000;
+  border: 1px solid #999;
+}
+
+body.mode-idle #mode-toggle:hover {
+  background: #d0d0d0;
+}
+
+#idle-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#idle-menubar {
+  background: #f0f0f0;
+  border-bottom: 1px solid #bbb;
+  padding: 4px 170px 4px 8px;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+.menu-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#idle-menubar button {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 3px 8px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: #000;
+  cursor: pointer;
+}
+
+#idle-menubar button:hover {
+  background: #dbe9f9;
+  border-color: #7da2ce;
+}
+
+.menu-sep {
+  color: #bbb;
+  margin: 0 2px;
+}
+
+#idle-workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.idle-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+}
+
+.idle-pane + .idle-pane {
+  border-left: 2px solid #c8c8c8;
+}
+
+.idle-titlebar {
+  background: #e6e6e6;
+  border-bottom: 1px solid #c0c0c0;
+  padding: 4px 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  color: #222;
+  user-select: none;
+}
+
+/* CodeMirror IDLE Classic Theme */
+#idle-editor {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+}
+
+#idle-editor .cm-editor {
+  height: 100%;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 15px;
+  background: #fff;
+  color: #000;
+}
+
+#idle-editor .cm-scroller {
+  font-family: inherit;
+  line-height: 1.45;
+  padding: 8px;
+}
+
+#idle-editor .cm-content {
+  caret-color: #000;
+}
+
+#idle-editor .cm-focused {
+  outline: none;
+}
+
+.cm-idle-builtin {
+  color: #900090;
+}
+
+/* IDLE Shell */
+#idle-shell {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 10px;
+  background: #fff;
+  color: #000;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: text;
+}
+
+#shell-output {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.idle-out {
+  color: #0000ff;
+}
+
+.idle-err {
+  color: #dd0000;
+}
+
+.idle-prompt-text {
+  color: #770000;
+}
+
+.idle-user-text {
+  color: #000000;
+}
+
+#shell-input-row {
+  display: flex;
+  align-items: center;
+}
+
+#shell-prompt {
+  color: #770000;
+  white-space: pre;
+  user-select: none;
+}
+
+#shell-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  caret-color: #000;
+}
+
+/* Stack top/bottom on phones */
+@media (max-width: 768px) {
+  #idle-workspace {
+    flex-direction: column;
+  }
+  .idle-pane + .idle-pane {
+    border-left: none;
+    border-top: 2px solid #c8c8c8;
+  }
 }

@@ -1,11 +1,19 @@
 import './style.css';
 import { MySQL } from 'mysql-wasm';
+import { createIdleApp } from './idle.js';
 
+const modeToggle = document.getElementById('mode-toggle');
+const mysqlView = document.getElementById('mysql-view');
+const idleView = document.getElementById('idle-view');
 const outputEl = document.getElementById('output');
 const promptEl = document.getElementById('prompt');
 const cmdInput = document.getElementById('cmd');
 
+let mode = 'mysql';
 let db = null;
+let resolveDbReady;
+const dbReady = new Promise((r) => (resolveDbReady = r));
+
 let buffer = '';
 const history = JSON.parse(localStorage.getItem('mysql_history') || '[]');
 let historyIndex = history.length;
@@ -21,13 +29,11 @@ function setPrompt(text) {
 
 function formatAsciiTable(fields, rows, elapsed) {
   if (rows.length === 0) return `Empty set (${elapsed} sec)\n`;
-
   const headers = fields.map((f) => f.name);
   const strRows = rows.map((r) => r.map((v) => (v === null ? 'NULL' : String(v))));
   const widths = headers.map((h, i) =>
     Math.max(h.length, ...strRows.map((r) => r[i].length))
   );
-
   const border = '+' + widths.map((w) => '-'.repeat(w + 2)).join('+') + '+';
   const formatRow = (cols) =>
     '|' + cols.map((c, i) => ` ${c.padEnd(widths[i])} `).join('|') + '|';
@@ -57,11 +63,12 @@ function formatVertical(fields, rows, elapsed) {
   return blocks.join('\n') + `\n${rows.length} ${rows.length === 1 ? 'row' : 'rows'} in set (${elapsed} sec)\n`;
 }
 
-async function init() {
+async function initMySQL() {
   cmdInput.disabled = true;
   print('Starting MySQL Community Server (WebAssembly)...');
   try {
     db = await MySQL.create({ dataDir: 'idb://mysql-practice' });
+    resolveDbReady(db);
     outputEl.textContent = '';
     print('Welcome to the MySQL monitor.  Commands end with ; or \\g.');
     print('Server version: MySQL Community Server (WASM)');
@@ -72,7 +79,7 @@ async function init() {
     print(`Failed to start MySQL: ${err.message}`);
   } finally {
     cmdInput.disabled = false;
-    cmdInput.focus();
+    if (mode === 'mysql') cmdInput.focus();
   }
 }
 
@@ -90,9 +97,12 @@ async function executeBuffer(vertical = false) {
   try {
     const res = await db.query(sql, undefined, { rowMode: 'array' });
     const elapsed = ((performance.now() - start) / 1000).toFixed(2);
-
     if (res.fields && res.fields.length > 0) {
-      print(vertical ? formatVertical(res.fields, res.rows, elapsed) : formatAsciiTable(res.fields, res.rows, elapsed));
+      print(
+        vertical
+          ? formatVertical(res.fields, res.rows, elapsed)
+          : formatAsciiTable(res.fields, res.rows, elapsed)
+      );
     } else {
       print(`Query OK, ${res.affectedRows ?? 0} rows affected (${elapsed} sec)\n`);
     }
@@ -119,7 +129,6 @@ cmdInput.addEventListener('keydown', async (e) => {
   print(promptEl.textContent + raw);
 
   const trimmed = raw.trim();
-
   if (!buffer && (trimmed === 'clear' || trimmed === 'system clear')) {
     outputEl.textContent = '';
     return;
@@ -143,7 +152,6 @@ cmdInput.addEventListener('keydown', async (e) => {
   }
 
   buffer += (buffer ? '\n' : '') + raw;
-
   if (trimmed.endsWith(';')) {
     buffer = buffer.trim().slice(0, -1);
     await executeBuffer(false);
@@ -158,5 +166,50 @@ cmdInput.addEventListener('keydown', async (e) => {
   }
 });
 
-document.addEventListener('click', () => cmdInput.focus());
-init();
+mysqlView.addEventListener('click', () => {
+  if (mode === 'mysql') cmdInput.focus();
+});
+
+// Shared SQL bridge used by IDLE's pymysql shim
+async function queryMySQLFromPython(sql) {
+  try {
+    const activeDb = await dbReady;
+    const res = await activeDb.query(sql, undefined, { rowMode: 'array' });
+    return {
+      ok: true,
+      fields: res.fields ? res.fields.map((f) => f.name) : [],
+      rows: res.rows || [],
+      affectedRows: res.affectedRows ?? 0,
+    };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+const idleApp = createIdleApp({
+  queryMySQL: queryMySQLFromPython,
+  isActive: () => mode === 'idle',
+});
+
+// Top-right switch button
+modeToggle.addEventListener('click', () => {
+  if (mode === 'mysql') {
+    mode = 'idle';
+    document.body.className = 'mode-idle';
+    document.title = 'IDLE - PyMySQL';
+    mysqlView.classList.add('hidden');
+    idleView.classList.remove('hidden');
+    modeToggle.textContent = 'Switch to MySQL Client';
+    idleApp.activate();
+  } else {
+    mode = 'mysql';
+    document.body.className = 'mode-mysql';
+    document.title = 'MySQL Monitor';
+    idleView.classList.add('hidden');
+    mysqlView.classList.remove('hidden');
+    modeToggle.textContent = 'Switch to PyMySQL';
+    cmdInput.focus();
+  }
+});
+
+initMySQL();

@@ -6,14 +6,67 @@
     <title>MySQL Monitor</title>
     <script src="./coi-serviceworker.min.js"></script>
   </head>
-  <body>
-    <div id="terminal">
-      <div id="output"></div>
-      <div id="input-line">
-        <span id="prompt">mysql> </span>
-        <input id="cmd" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" autofocus />
+  <body class="mode-mysql">
+    <button id="mode-toggle" type="button">Switch to PyMySQL</button>
+
+    <!-- MySQL CLI View -->
+    <div id="mysql-view">
+      <div id="terminal">
+        <div id="output"></div>
+        <div id="input-line">
+          <span id="prompt">mysql> </span>
+          <input
+            id="cmd"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            autofocus
+          />
+        </div>
       </div>
     </div>
+
+    <!-- IDLE (Python + PyMySQL) View -->
+    <div id="idle-view" class="hidden">
+      <div id="idle-menubar">
+        <div class="menu-group">
+          <button id="btn-new" type="button">New</button>
+          <button id="btn-open" type="button">Open .py</button>
+          <button id="btn-save" type="button">Save .py</button>
+          <span class="menu-sep">|</span>
+          <button id="btn-run" type="button">Run Module (F5)</button>
+          <button id="btn-restart" type="button">Restart Shell</button>
+          <input id="file-picker" type="file" accept=".py,.txt" class="hidden" />
+        </div>
+      </div>
+
+      <div id="idle-workspace">
+        <div class="idle-pane">
+          <div class="idle-titlebar">main.py - IDLE Editor</div>
+          <div id="idle-editor"></div>
+        </div>
+        <div class="idle-pane">
+          <div class="idle-titlebar">IDLE Shell 3.12</div>
+          <div id="idle-shell">
+            <div id="shell-output"></div>
+            <div id="shell-input-row">
+              <span id="shell-prompt">>>> </span>
+              <input
+                id="shell-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
