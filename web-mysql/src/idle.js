@@ -1,5 +1,5 @@
 import { EditorView, keymap, ViewPlugin, Decoration, lineNumbers } from '@codemirror/view';
-import { EditorView, keymap, ViewPlugin, Decoration } from '@codemirror/view';
+//import { EditorView, keymap, ViewPlugin, Decoration } from '@codemirror/view';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting, HighlightStyle, indentUnit, syntaxTree } from '@codemirror/language';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
