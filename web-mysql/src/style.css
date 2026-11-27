@@ -16,16 +16,19 @@
   z-index: 1000;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 12px;
+  font-weight: 700;
   padding: 4px 10px;
   cursor: pointer;
   border-radius: 3px;
 }
 
+/* ---------------- MySQL Monitor ---------------- */
 body.mode-mysql {
   background: #000;
   color: #e5e5e5;
-  font-family: Consolas, "Courier New", monospace;
+  font-family: "Courier New", Consolas, monospace;
   font-size: 16px;
+  font-weight: 700;
   line-height: 1.45;
 }
 
@@ -39,7 +42,6 @@ body.mode-mysql #mode-toggle:hover {
   background: #333;
 }
 
-/* MySQL Monitor */
 #mysql-view {
   padding: 36px 16px 16px;
   min-height: 100vh;
@@ -67,25 +69,27 @@ body.mode-mysql #mode-toggle:hover {
   outline: none;
   color: #fff;
   font: inherit;
+  font-weight: 700;
   caret-color: #fff;
 }
 
-/* IDLE Mode */
+/* ---------------- Official IDLE Dark Mode ---------------- */
 body.mode-idle {
-  background: #f0f0f0;
-  color: #000;
+  background: #1e1e1e;
+  color: #ffffff;
   font-family: "Courier New", Consolas, monospace;
+  font-weight: 700;
   overflow: hidden;
 }
 
 body.mode-idle #mode-toggle {
-  background: #e1e1e1;
-  color: #000;
-  border: 1px solid #999;
+  background: #2d2d30;
+  color: #f0f0f0;
+  border: 1px solid #555;
 }
 
 body.mode-idle #mode-toggle:hover {
-  background: #d0d0d0;
+  background: #3e3e42;
 }
 
 #idle-view {
@@ -95,9 +99,9 @@ body.mode-idle #mode-toggle:hover {
 }
 
 #idle-menubar {
-  background: #f0f0f0;
-  border-bottom: 1px solid #bbb;
-  padding: 4px 170px 4px 8px;
+  background: #1e1e1e;
+  border-bottom: 1px solid #3a3a3a;
+  padding: 4px 175px 4px 8px;
   display: flex;
   align-items: center;
   min-height: 34px;
@@ -116,17 +120,18 @@ body.mode-idle #mode-toggle:hover {
   padding: 3px 8px;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 13px;
-  color: #000;
+  font-weight: 600;
+  color: #e5e5e5;
   cursor: pointer;
 }
 
 #idle-menubar button:hover {
-  background: #dbe9f9;
-  border-color: #7da2ce;
+  background: #333337;
+  border-color: #555;
 }
 
 .menu-sep {
-  color: #bbb;
+  color: #555;
   margin: 0 2px;
 }
 
@@ -142,46 +147,73 @@ body.mode-idle #mode-toggle:hover {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: #fff;
+  background: #002240;
 }
 
 .idle-pane + .idle-pane {
-  border-left: 2px solid #c8c8c8;
+  border-left: 2px solid #333;
 }
 
 .idle-titlebar {
-  background: #e6e6e6;
-  border-bottom: 1px solid #c0c0c0;
+  background: #252526;
+  border-bottom: 1px solid #3a3a3a;
   padding: 4px 10px;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 12px;
-  color: #222;
+  font-weight: 600;
+  color: #dcdcdc;
   user-select: none;
 }
 
-/* CodeMirror IDLE Classic Theme */
+/* CodeMirror IDLE Dark Editor */
 #idle-editor {
   flex: 1;
   overflow: auto;
-  background: #fff;
+  background: #002240;
 }
 
 #idle-editor .cm-editor {
   height: 100%;
   font-family: "Courier New", Consolas, monospace;
-  font-size: 15px;
-  background: #fff;
-  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  background: #002240;
+  color: #ffffff;
 }
 
 #idle-editor .cm-scroller {
   font-family: inherit;
+  font-weight: 700;
   line-height: 1.45;
-  padding: 8px;
+  padding: 8px 4px;
 }
 
 #idle-editor .cm-content {
-  caret-color: #000;
+  caret-color: #ffffff;
+  font-weight: 700;
+}
+
+#idle-editor .cm-cursor {
+  border-left: 2px solid #ffffff !important;
+}
+
+#idle-editor .cm-gutters {
+  background: #002240;
+  color: #7c93ad;
+  border-right: 1px solid #0e3559;
+  font-weight: 700;
+  padding-right: 4px;
+}
+
+#idle-editor .cm-activeLineGutter,
+#idle-editor .cm-activeLine {
+  background: transparent;
+}
+
+#idle-editor .cm-selectionBackground,
+#idle-editor ::selection {
+  background: #7e7e7e !important;
+  color: #ffffff;
 }
 
 #idle-editor .cm-focused {
@@ -189,20 +221,26 @@ body.mode-idle #mode-toggle:hover {
 }
 
 .cm-idle-builtin {
-  color: #900090;
+  color: #ff00ff;
 }
 
-/* IDLE Shell */
+/* IDLE Dark Shell */
 #idle-shell {
   flex: 1;
   overflow: auto;
   padding: 8px 10px;
-  background: #fff;
-  color: #000;
+  background: #002240;
+  color: #ffffff;
   font-family: "Courier New", Consolas, monospace;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.45;
   cursor: text;
+}
+
+#idle-shell ::selection {
+  background: #7e7e7e;
+  color: #ffffff;
 }
 
 #shell-output {
@@ -211,19 +249,19 @@ body.mode-idle #mode-toggle:hover {
 }
 
 .idle-out {
-  color: #0000ff;
+  color: #c2d1fa;
 }
 
 .idle-err {
-  color: #dd0000;
+  color: #ffb3b3;
 }
 
 .idle-prompt-text {
-  color: #770000;
+  color: #ff4d4d;
 }
 
 .idle-user-text {
-  color: #000000;
+  color: #ffffff;
 }
 
 #shell-input-row {
@@ -232,7 +270,7 @@ body.mode-idle #mode-toggle:hover {
 }
 
 #shell-prompt {
-  color: #770000;
+  color: #ff4d4d;
   white-space: pre;
   user-select: none;
 }
@@ -242,9 +280,29 @@ body.mode-idle #mode-toggle:hover {
   border: none;
   outline: none;
   background: transparent;
-  color: #000;
+  color: #ffffff;
   font: inherit;
-  caret-color: #000;
+  font-weight: 700;
+  caret-color: #ffffff;
+}
+
+/* Dark scrollbars matching Windows IDLE */
+body.mode-idle ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+body.mode-idle ::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+body.mode-idle ::-webkit-scrollbar-thumb {
+  background: #6e6e6e;
+  border: 2px solid #1a1a1a;
+}
+
+body.mode-idle ::-webkit-scrollbar-thumb:hover {
+  background: #8a8a8a;
 }
 
 /* Stack top/bottom on phones */
@@ -254,6 +312,6 @@ body.mode-idle #mode-toggle:hover {
   }
   .idle-pane + .idle-pane {
     border-left: none;
-    border-top: 2px solid #c8c8c8;
+    border-top: 2px solid #333;
   }
 }

@@ -1,3 +1,4 @@
+import { EditorView, keymap, ViewPlugin, Decoration, lineNumbers } from '@codemirror/view';
 import { EditorView, keymap, ViewPlugin, Decoration } from '@codemirror/view';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting, HighlightStyle, indentUnit, syntaxTree } from '@codemirror/language';
@@ -65,13 +66,13 @@ const idleBuiltinsPlugin = ViewPlugin.fromClass(
 );
 
 const idleHighlight = HighlightStyle.define([
-  { tag: tags.keyword, color: '#ff7700' },
-  { tag: tags.operatorKeyword, color: '#ff7700' },
-  { tag: tags.bool, color: '#ff7700' },
-  { tag: tags.null, color: '#ff7700' },
-  { tag: tags.string, color: '#00aa00' },
+  { tag: tags.keyword, color: '#ff8000' },
+  { tag: tags.operatorKeyword, color: '#ff8000' },
+  { tag: tags.bool, color: '#ff8000' },
+  { tag: tags.null, color: '#ff8000' },
+  { tag: tags.string, color: '#02ff02' },
   { tag: tags.comment, color: '#dd0000' },
-  { tag: tags.definition(tags.variableName), color: '#0000ff' },
+  { tag: [tags.definition(tags.variableName), tags.function(tags.definition(tags.variableName))], color: '#5e5eff' },
 ]);
 
 export function createIdleApp({ queryMySQL, isActive }) {
@@ -95,6 +96,7 @@ export function createIdleApp({ queryMySQL, isActive }) {
     state: EditorState.create({
       doc: savedCode,
       extensions: [
+        lineNumbers(),
         python(),
         history(),
         indentUnit.of('    '),
