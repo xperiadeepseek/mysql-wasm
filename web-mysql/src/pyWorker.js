@@ -273,6 +273,12 @@ def _run_shell_line(line):
         return False
 `;
 
+function syncFS(populate) {
+  return new Promise((resolve, reject) => {
+    pyodide.FS.syncfs(populate, (err) => (err ? reject(err) : resolve()));
+  });
+}
+
 self.onmessage = async (e) => {
   const msg = e.data;
 
@@ -286,6 +292,13 @@ self.onmessage = async (e) => {
       pyodide = await loadPyodide({
         indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/',
       });
+
+      // Mount persistent IndexedDB folder for .txt, .csv, .dat files
+      pyodide.FS.mkdirTree('/workspace');
+      pyodide.FS.mount(pyodide.FS.filesystems.IDBFS, {}, '/workspace');
+      await syncFS(true);
+      pyodide.FS.chdir('/workspace');
+
       await pyodide.runPythonAsync(BOOTSTRAP_PY);
       self.postMessage({ type: 'ready' });
     } catch (err) {
@@ -297,6 +310,7 @@ self.onmessage = async (e) => {
   if (msg.type === 'runModule') {
     pyodide.globals.set('_tmp_src', msg.code);
     pyodide.runPython('_run_module(_tmp_src)');
+    await syncFS(false);
     self.postMessage({ type: 'done', more: false });
     return;
   }
@@ -304,6 +318,7 @@ self.onmessage = async (e) => {
   if (msg.type === 'shellLine') {
     pyodide.globals.set('_tmp_line', msg.line);
     const more = pyodide.runPython('_run_shell_line(_tmp_line)');
+    await syncFS(false);
     self.postMessage({ type: 'done', more: Boolean(more) });
     return;
   }
