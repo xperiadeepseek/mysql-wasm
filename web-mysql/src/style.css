@@ -15,8 +15,8 @@ body {
 }
 
 #output {
-  white-space: pre-wrap;
-  word-break: break-word;
+  white-space: pre;
+  overflow-x: auto;
 }
 
 #input-line {
